@@ -1,0 +1,43 @@
+
+<div class="container">
+  <button mat-raised-button color="accent" routerLink="" class="float-end "><mat-icon>list</mat-icon>Employee List</button>
+<br><br><br>
+
+    <div class="card p-4 ">
+      <h1 class="text-center">Update Employee</h1>
+       <form [formGroup]="employeeForm" (ngSubmit)="onVaildpdate()" >
+            <mat-form-field appearance="outline">
+              <mat-label>Employee Name</mat-label>
+              <input matInput placeholder="Enter name"  name="name" formControlName="name">
+              <mat-icon matSuffix>person</mat-icon>
+              @if (employeeForm.get('name')?.hasError('required')) {
+                <mat-error>Name is required</mat-error>}
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Employee Salary</mat-label>
+              <input matInput placeholder="Enter salary"
+              type="number" name="salary" formControlName="salary">
+              <mat-icon matSuffix>currency_rupee</mat-icon>
+              @if (employeeForm.get('salary')?.hasError('required')) {
+                <mat-error>Salary is required</mat-error>}
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Employee Email</mat-label>
+              <input matInput placeholder="Enter email"  name="email" formControlName="email">
+              <mat-icon matSuffix>mail</mat-icon>
+              @if (employeeForm.get('email')?.hasError('required')) {
+                <mat-error>Email is required</mat-error>}
+            </mat-form-field>
+         <div class="text-center mt-2">
+          <section>
+
+            <div class="example-button-row">
+              <button mat-raised-button color="primary" value="Submit" class="m-2" [disabled]="employeeForm.invalid" >Submit <mat-icon>check circle</mat-icon> </button>
+              &nbsp;
+              <button mat-raised-button color="warn" class="m-2" type="reset" >Cancel<mat-icon>cancel</mat-icon></button>
+            </div>
+          </section>
+         </div>
+        </form>
+    </div>
+</div>
